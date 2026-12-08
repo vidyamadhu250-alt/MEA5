@@ -1,5 +1,6 @@
 
 const { test, expect } = require('@playwright/test');
+require('dotenv').config();
 
 test('API Request Chaining - Create, Read and Delete Booking', async ({ request }) => {
 
@@ -48,8 +49,8 @@ test('API Request Chaining - Create, Read and Delete Booking', async ({ request 
   // TASK 3: GENERATE AUTHENTICATION TOKEN
   const authResponse = await request.post(`${baseURL}/auth`, {
     data: {
-      username: 'admin',
-      password: 'password123'
+      username: process.env.API_USERNAME,
+      password: process.env.API_PASSWORD
     }
   });
 
